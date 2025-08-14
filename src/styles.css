@@ -1,0 +1,42 @@
+.multi-step-wrapper {
+  position: relative;
+  margin: 100px auto;
+  width: 550px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0px 2px 2px rgba(0, 0, 0, 0.04),
+    0px 8px 8px -8px rgba(0, 0, 0, 0.04);
+}
+
+.multi-step-inner {
+  padding: 24px;
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.secondary-button {
+  height: 32px;
+  width: 80px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #63635d;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0px 2px 2px rgba(0, 0, 0, 0.04),
+    0px 8px 8px -8px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+}
+
+.skeletons {
+  background-color: rgba(0, 0, 0, 0.08);
+  padding: 4px;
+}
+
+.skeleton {
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.08);
+  margin: 4px;
+}
