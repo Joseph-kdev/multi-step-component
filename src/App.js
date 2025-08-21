@@ -4,11 +4,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import useMeasure from "react-use-measure";
 import { MotionConfig } from "framer-motion";
 import { useMotionValue } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import { animate } from "framer-motion";
 
 function MultiStepComponent() {
   const [currentStep, setCurrentStep] = useState(0);
   const [direction, setDirection] = useState();
   const [ref, bounds] = useMeasure();
+  const reducedMotion = useReducedMotion();
 
   const content = useMemo(() => {
     switch (currentStep) {
@@ -63,6 +66,18 @@ function MultiStepComponent() {
     }
   }, [currentStep]);
 
+  const reducedVariants = {
+    initial: {
+      opacity: 0,
+    },
+    animate: {
+      opacity: 1,
+    },
+    exit: {
+      opacity: 0,
+    },
+  };
+
   const variants = {
     initial: (direction) => {
       return { x: `${110 * direction}%`, opacity: 0 };
@@ -76,14 +91,14 @@ function MultiStepComponent() {
   return (
     <MotionConfig transition={{ duration: 0.5, type: "spring", bounce: 0 }}>
       <motion.div
-        animate={{ height: bounds.height }}
+        animate={reducedMotion ? {} : { height: bounds.height }}
         className="multi-step-wrapper"
       >
         <div ref={ref} className="multi-step-inner">
           <AnimatePresence mode="popLayout" initial={false} custom={direction}>
             <motion.div
               key={currentStep}
-              variants={variants}
+              variants={reducedMotion ? reducedVariants : variants}
               initial="initial"
               animate="animate"
               exit="exit"
